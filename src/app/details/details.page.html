@@ -1,0 +1,85 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">details</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-accordion-group>
+    <ion-accordion value="first">
+      <ion-item slot="header" color="light">
+        <ion-label>Commande Numero {{mydata?.nc}}</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <p>Nom du client: {{mydata?.clientName}}</p>
+        <p>Adresse du client: {{mydata?.adresse}}</p>
+        <p>Date  de la commande: {{mydata?.date}}</p>
+        <p>Heure et date de prise: {{mydata?.pickup}}</p>
+        <p>Place prise: {{mydata?.seats}}</p>
+        <p>Statut: {{mydata?.statut}}</p>
+        <p>Type: à {{mydata?.type}}</p>
+        <ion-accordion-group>
+        <ion-accordion value="second">
+          <ion-item slot="header" color="light">
+            <ion-label>Les plats commander</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            <div *ngFor="let plat of mydata?.order; let i = index">
+              <p>Nom du plat: {{plat.pName}}</p>
+              <p>Quantite: {{plat.qty}}</p>
+              <p>Prix total du plat: {{plat.Total}}</p>
+            </div>
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+      <ion-accordion-group>
+        <ion-accordion value="second">
+          <ion-item slot="header" color="light">
+            <ion-label>Facture</ion-label>
+          </ion-item>
+          <div class="ion-padding heading" slot="content">
+            <ion-grid>
+              <ion-row class="heading">
+                <ion-col><ion-button color="success">N° {{mydata?.nc}}</ion-button></ion-col>
+                <ion-col>Type:{{mydata?.type}}</ion-col>
+                <ion-col>Pickup time:{{mydata?.pickup}}</ion-col>
+                <ion-col>Statut :{{mydata?.statut}}</ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-grid>
+              <ion-row>
+                <ion-col>Nom du client:{{mydata?.clientName}}</ion-col>
+                <ion-col>Adresse: {{mydata?.adresse}}</ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-grid>
+              <ion-row class="heading">
+                <ion-col>Quantite</ion-col>
+                <ion-col>Nom du plat</ion-col>
+                <ion-col>Prix</ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-grid>
+              <ion-row class="green" *ngFor="let plat of mydata?.order; let i = index">
+                <ion-col>{{plat.qty}}</ion-col>
+                <ion-col>{{plat.pName}}</ion-col>
+                <ion-col>{{plat.Total}} €</ion-col>
+              </ion-row>
+              <ion-row class="green">
+                <ion-col offset="4" size="4">Total</ion-col>
+                <ion-col size="4">{{total}} €</ion-col>
+              </ion-row>
+            </ion-grid>
+              
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+</ion-content>

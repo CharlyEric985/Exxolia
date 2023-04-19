@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MonRestau</string>
+    <string name="title_activity_main">MonRestau</string>
+    <string name="package_name">io.rest.com</string>
+    <string name="custom_url_scheme">io.rest.com</string>
+</resources>
