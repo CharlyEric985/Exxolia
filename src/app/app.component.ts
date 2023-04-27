@@ -3,6 +3,7 @@ import { IonicModule } from '@ionic/angular';
 import { Http } from '@capacitor-community/http';
 import { LocalNotifications,ScheduleOptions } from '@capacitor/local-notifications';
 import { Router } from '@angular/router';
+// import { Insomnia } from '@ionic-native/insomnia';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -12,22 +13,51 @@ import { Router } from '@angular/router';
 })
 export class AppComponent implements OnInit {
   mydata:any;
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+  }
   notifNouvelleCommande(id:number,num:string,type:string)
   {
-
+    LocalNotifications.createChannel({
+      id: 'CurrencyAlerts',
+      name: 'CurrencyAlerts',
+      importance: 5,
+      description: 'Currency alerts',
+      sound: 'notif.wav',
+      visibility: 1,
+      vibration: true,
+      });
+    // const sound='notif.wav'
     let options:ScheduleOptions = {
       notifications:[{
           id:id,
           title:"Nouvelle Commande à "+type,
-          body:"La commande numero :"+num+" viens d'etre arriver. C'est une commande à "+type
+          body:"La commande numero :"+num+" viens d'arriver. C'est une commande à "+type,
+          channelId: 'CurrencyAlerts',
+          // sound:`file://assets/sounds/${sound}`
+          // sound:'android.resource://io.rest.com/raw/notif.wav'
       }]
     };
-    LocalNotifications.schedule(options);
+    console.log(options)
+    // LocalNotifications.createChannel()
+    LocalNotifications.schedule(options)
+    // Insomnia.keepAwake()
+    // const music = new Audio('../../assets/sound/notif.wav');
+    // music.play();
+    // setTimeout(()=>{
+    //   music.pause()
+    // },10)
+
+    // .then((data) =>{
+    //   const music = new Audio('../../sound/iPhone-Firestone.mp3');
+    //   music.play();
+    //   music.loop =true;
+    //   music.playbackRate = 2;
+    //   music.pause();
+    // });
     LocalNotifications.addListener(
       'localNotificationActionPerformed',
       async () => {
-        this.router.navigateByUrl(`/details/${id}`);
+        this.router.navigateByUrl(`home/details/${id}`);
       }
     );
     // console.log(options)
@@ -37,7 +67,8 @@ export class AppComponent implements OnInit {
       url: 'https://allocomoresto.fr/apirest/produits',
       headers: { 'Content-Type': 'application/json','Access-Control-Allow-Origin':'*'}
     };
-
+    // const music = new Audio('../../assets/sound/notif.wav');
+    // console.log(music)
     const data=Http.get(opt).then(data=>{
       this.mydata=data.data;
     })

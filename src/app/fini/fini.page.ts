@@ -13,11 +13,13 @@ import { Http } from '@capacitor-community/http';
   imports: [IonicModule, CommonModule, FormsModule]
 })
 export class FiniPage implements OnInit {
+  datacomp:any[]=[];
   mydata:any[]=[];
+  isloading:boolean=false;
   constructor(public loadingCtrl : LoadingController,private toastController: ToastController,private _router: Router) { }
   details(id:any)
   {
-    this._router.navigateByUrl(`/details/${id}`);
+    this._router.navigateByUrl(`home/details/${id}`);
   }
   changeStatut(statut:any,id:any)
   {
@@ -41,6 +43,17 @@ export class FiniPage implements OnInit {
     this. refresh()
     await toast.present();
   }
+  isset(data1:any,data2:any)
+   {
+    for(let i=0;i<data1.length;i++)
+    {
+      if(JSON.stringify(data1[i])==JSON.stringify(data2))
+      {
+        return true;
+      }
+    }
+    return false;
+   }
   refresh(): void {
     // window.location.reload()
     this.loadingCtrl.create({ message: 'Loading....'  }).then((loading) => {   
@@ -93,12 +106,41 @@ export class FiniPage implements OnInit {
         // this.mydata.push(element)
       })
       // console.log(this.mydata)
+      // this.mydata=data.data
 
     })
   }
 
   ngOnInit() {
     this.initData()
+    const opt:any = {
+      url: 'https://allocomoresto.fr/apirest/produits',
+      headers: { 'Content-Type': 'application/json','Access-Control-Allow-Origin':'*'}
+    };
+
+    const data=Http.get(opt).then(data=>{
+      this.datacomp=data.data;
+    })
+    setInterval(() =>{
+      const data=Http.get(opt).then(data=>{
+      data.data.map((element:any) =>{
+        if(this.isset(this.datacomp,element)==false)
+        {
+          this.isloading=true;
+        }
+      });
+      this.datacomp=data.data;
+      if(this.isloading)
+      {
+        this.mydata=[]
+        this.initData();
+        this.isloading=false;
+      }
+    }
+    
+    )
+    
+    },5000)
   }
 
 }

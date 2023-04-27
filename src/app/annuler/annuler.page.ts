@@ -13,12 +13,13 @@ import { Http } from '@capacitor-community/http';
   imports: [IonicModule, CommonModule, FormsModule]
 })
 export class AnnulerPage implements OnInit {
-
+  datacomp:any[]=[];
   mydata:any[]=[];
+  isloading:boolean=false;
   constructor(public loadingCtrl : LoadingController,private toastController: ToastController,private _router: Router) { }
   details(id:any)
   {
-    this._router.navigateByUrl(`/details/${id}`);
+    this._router.navigateByUrl(`home/details/${id}`);
   }
   changeStatut(statut:any,id:any)
   {
@@ -54,6 +55,17 @@ export class AnnulerPage implements OnInit {
        }, 2000 );   
       });
 	}
+  isset(data1:any,data2:any)
+   {
+    for(let i=0;i<data1.length;i++)
+    {
+      if(JSON.stringify(data1[i])==JSON.stringify(data2))
+      {
+        return true;
+      }
+    }
+    return false;
+   }
   initData()
   {
     type data = {
@@ -87,20 +99,46 @@ export class AnnulerPage implements OnInit {
           element.type="Consommer sur place"
         }
         if(element.statut=='canceled'){
-          element.statut="Fini"
+          element.statut="Annuler"
           this.mydata.push(element)
-          
-          
         }
         // this.mydata.push(element)
       })
-      // console.log(this.mydata)
+      // this.mydata=data.data
 
     })
   }
 
   ngOnInit() {
     this.initData()
+    const opt:any = {
+      url: 'https://allocomoresto.fr/apirest/produits',
+      headers: { 'Content-Type': 'application/json','Access-Control-Allow-Origin':'*'}
+    };
+
+    const data=Http.get(opt).then(data=>{
+      this.datacomp=data.data;
+    })
+    setInterval(() =>{
+      const data=Http.get(opt).then(data=>{
+      data.data.map((element:any) =>{
+        if(this.isset(this.datacomp,element)==false)
+        {
+          this.isloading=true;
+        }
+      });
+      this.datacomp=data.data;
+      if(this.isloading)
+      {
+        this.mydata=[]
+        this.initData();
+        this.isloading=false;
+      }
+    }
+    
+    )
+    
+    },5000)
   }
 
 }

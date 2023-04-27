@@ -27,6 +27,11 @@ export const routes: Routes = [
           import('../fini/fini.page').then((m) => m.FiniPage),
       },
       {
+        path: 'details/:id',
+        loadComponent: () =>
+          import('../details/details.page').then((m) => m.DetailsPage),
+      },
+      {
         path: '',
         redirectTo: '/home/nouveau',
         pathMatch: 'full',
@@ -35,7 +40,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: '/home',
+    redirectTo: '/home/nouveau',
     pathMatch: 'full',
   },
 ];

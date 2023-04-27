@@ -17,11 +17,12 @@ export class NouveauPage implements OnInit {
   enretard:any[]=[];
   intime:any[]=[];
   addtime:any[]=[];
+  isloading:boolean=false;
   
   constructor(public loadingCtrl : LoadingController,private toastController: ToastController,private _router: Router) { }
   details(id:any)
   {
-    this._router.navigateByUrl(`/details/${id}`);
+    this._router.navigateByUrl(`home/details/${id}`);
   }
   changeStatut(statut:any,id:any)
   {
@@ -49,7 +50,9 @@ export class NouveauPage implements OnInit {
     await toast.present();
   }
   refresh(): void {
-    // window.location.reload()
+    this.enretard=[];
+    this.intime=[];
+    this.addtime=[];
     this.loadingCtrl.create({ message: 'Loading....'  }).then((loading) => {   
         loading.present();
         {
@@ -59,6 +62,7 @@ export class NouveauPage implements OnInit {
          loading.dismiss();  
        }, 2000 );   
       });
+      // window.location.reload()
 	}
   initData()
   {
@@ -100,9 +104,9 @@ export class NouveauPage implements OnInit {
           element.statut="Nouveau"
           // this.mydata.push(element)
         }
-        // this.mydata.push(element)
+        this.mydata.push(element)
       })
-      console.log(this.enretard)
+      // console.log(this.enretard)
     })
   }
   urgence(element:any)
@@ -127,11 +131,49 @@ export class NouveauPage implements OnInit {
     }
      console.log(dans)
   }
+  isset(data1:any,data2:any)
+   {
+    for(let i=0;i<data1.length;i++)
+    {
+      if(JSON.stringify(data1[i])==JSON.stringify(data2))
+      {
+        return true;
+      }
+    }
+    return false;
+   }
   ngOnInit() {
-    // setInterval(() =>{
-    //   // this.initData()
-    // },1000)
     this.initData()
+    const opt:any = {
+      url: 'https://allocomoresto.fr/apirest/produits',
+      headers: { 'Content-Type': 'application/json','Access-Control-Allow-Origin':'*'}
+    };
+
+    const data=Http.get(opt).then(data=>{
+      this.mydata=data.data;
+    })
+    setInterval(() =>{
+      const data=Http.get(opt).then(data=>{
+      data.data.map((element:any) =>{
+        if(this.isset(this.mydata,element)==false)
+        {
+          this.isloading=true;
+        }
+      });
+      this.mydata=data.data;
+      if(this.isloading)
+      {
+        this.enretard=[];
+        this.intime=[];
+        this.addtime=[];
+        this.initData();
+        this.isloading=false;
+      }
+    }
+    
+    )
+    
+    },5000)
     
   }
 }

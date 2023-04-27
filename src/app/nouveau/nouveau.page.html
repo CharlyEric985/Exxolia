@@ -1,20 +1,20 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>nouveau</ion-title>
+    <ion-title>Les nouvelles commandes</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">nouveau</ion-title>
+      <ion-title size="large">Les nouvelles commandes</ion-title>
     </ion-toolbar>
   </ion-header>
     <ion-list>
-      <p>En retard</p>
+      <p class="ml-5">En retard</p>
       <ion-card *ngFor="let data of enretard; let i = index">
         <ion-card-header>
-          <ion-card-title>Commande Numero {{data.nc}}</ion-card-title>
+          <ion-card-title>Commande N° {{data.nc}}</ion-card-title>
         </ion-card-header>
       
         <ion-card-content>
@@ -25,10 +25,10 @@
       </ion-card>
     </ion-list>
     <ion-list>
-      <p>Dans 15 minutes</p>
+      <p class="ml-5">Dans 15 minutes</p>
       <ion-card *ngFor="let data of intime; let i = index">
         <ion-card-header>
-          <ion-card-title>Commande Numero {{data.nc}}</ion-card-title>
+          <ion-card-title>Commande N° {{data.nc}}</ion-card-title>
         </ion-card-header>
       
         <ion-card-content>
@@ -39,10 +39,10 @@
       </ion-card>
     </ion-list>
     <ion-list>
-      <p>Dans plus de 15 minutes</p>
+      <p class="ml-5">Dans plus de 15 minutes</p>
       <ion-card *ngFor="let data of addtime; let i = index">
         <ion-card-header>
-          <ion-card-title>Commande Numero {{data.nc}}</ion-card-title>
+          <ion-card-title>Commande N° {{data.nc}}</ion-card-title>
         </ion-card-header>
       
         <ion-card-content>

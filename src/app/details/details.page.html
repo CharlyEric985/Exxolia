@@ -1,53 +1,16 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>details</ion-title>
+    <ion-title>Details</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">details</ion-title>
+      <ion-title size="large">Details</ion-title>
     </ion-toolbar>
   </ion-header>
-  <ion-accordion-group>
-    <ion-accordion value="first">
-      <ion-item slot="header" color="light">
-        <ion-label>Commande Numero {{mydata?.nc}}</ion-label>
-      </ion-item>
-      <div class="ion-padding" slot="content">
-        <p>Nom du client: {{mydata?.clientName}}</p>
-        <p>Adresse du client: {{mydata?.adresse}}</p>
-        <p>Date  de la commande: {{mydata?.date}}</p>
-        <p>Heure et date de prise: {{mydata?.pickup}}</p>
-        <p>Place prise: {{mydata?.seats}}</p>
-        <p>Statut: {{mydata?.statut}}</p>
-        <p>Type: à {{mydata?.type}}</p>
-        <ion-row  *ngIf="!isfinished">
-          <ion-col><ion-button *ngIf="isnew" (click)="changeStatut('ongoing')" color="tertiary">En cours <ion-icon name="play-circle-outline"></ion-icon></ion-button></ion-col>
-          <ion-col><ion-button *ngIf="!isnew" (click)="changeStatut('done')" color="success">Fini <ion-icon name="checkmark-done-circle-outline"></ion-icon></ion-button></ion-col>
-          <ion-col><ion-button *ngIf="!isnew" (click)="changeStatut('canceled')" color="danger">Annuler <ion-icon name="alert-circle-outline"></ion-icon></ion-button></ion-col>
-        </ion-row>
-        <ion-accordion-group>
-        <ion-accordion value="second">
-          <ion-item slot="header" color="light">
-            <ion-label>Les plats commander</ion-label>
-          </ion-item>
-          <div class="ion-padding" slot="content">
-            <div *ngFor="let plat of mydata?.order; let i = index">
-              <p>Nom du plat: {{plat.pName}}</p>
-              <p>Quantite: {{plat.qty}}</p>
-              <p>Prix total du plat: {{plat.Total}}</p>
-            </div>
-          </div>
-        </ion-accordion>
-      </ion-accordion-group>
-      <ion-accordion-group>
-        <ion-accordion value="second">
-          <ion-item slot="header" color="light">
-            <ion-label>En resumer</ion-label>
-          </ion-item>
-          <div class="ion-padding heading" slot="content">
+          <div>
             <ion-grid>
               <ion-row class="heading">
                 <ion-col class="bording"><ion-button color="success">N° {{mydata?.nc}}</ion-button></ion-col>
@@ -73,12 +36,13 @@
                 <ion-col class="bording" offset="4" size="4">Total</ion-col>
                 <ion-col class="bording" size="4">{{total}} €</ion-col>
               </ion-row>
+              <ion-row  *ngIf="!isfinished">
+                <ion-col><ion-button *ngIf="isnew" (click)="changeStatut('ongoing')" color="tertiary">En cours <ion-icon name="play-circle-outline"></ion-icon></ion-button></ion-col>
+                <ion-col><ion-button *ngIf="!isnew" (click)="changeStatut('done')" color="success">Terminer <ion-icon name="checkmark-done-circle-outline"></ion-icon></ion-button></ion-col>
+                <ion-col><ion-button *ngIf="!isnew" (click)="changeStatut('canceled')" color="danger">Annuler <ion-icon name="alert-circle-outline"></ion-icon></ion-button></ion-col>
+              </ion-row>
             </ion-grid>
               
           </div>
-        </ion-accordion>
-      </ion-accordion-group>
-      </div>
-    </ion-accordion>
-  </ion-accordion-group>
+        
 </ion-content>
